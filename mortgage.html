@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ипотека и способы покупки — Клековкин-Строй</title>
+<meta name="description" content="Ипотека от 5%, 20 банков-партнёров, трейд-ин, рассрочка, материнский капитал. Калькулятор платежа онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="Клековкин-Строй">
+      <span class="logo__mark">K<span class="logo__dot">•</span>S</span>
+      <span class="logo__text">
+        <strong>Клековкин<span class="accent">-Строй</span></strong>
+        <small>застройщик · новостройки</small>
+      </span>
+    </a>
+    <nav class="nav"><a href="projects.html" class="">Жилые комплексы</a><a href="mortgage.html" class="active">Ипотека</a><a href="about.html" class="">О компании</a><a href="news.html" class="">Новости</a><a href="contacts.html" class="">Контакты</a></nav>
+    <div class="header__cta">
+      <a href="tel:+74951234567" class="phone">+7 (495) 123-45-67</a>
+      <button class="btn btn--primary" data-open="callback">Перезвоните мне</button>
+    </div>
+    <button class="burger" aria-label="Меню" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="index.html">Главная</a> · <span>Ипотека</span></nav>
+    <h1>Ипотека на&nbsp;квартиры</h1>
+    <p class="lead">20&nbsp;банков-партнёров, ставки от&nbsp;5%, решение за&nbsp;1&nbsp;день. Одобрение онлайн без&nbsp;визита в&nbsp;офис банка.</p>
+  </div>
+</section>
+
+<section class="mortgage" id="mortgage-calc">
+  <div class="container mortgage__inner">
+    <div class="mortgage__text">
+      <h2>Калькулятор платежа</h2>
+      <p>Передвиньте ползунки&nbsp;— увидите ежемесячный платёж по&nbsp;аннуитетной схеме. После расчёта мы&nbsp;отправим заявку сразу в&nbsp;несколько банков.</p>
+      <ul class="ticks">
+        <li>Решение банка — 1 рабочий день</li>
+        <li>Одобрение онлайн</li>
+        <li>Досрочное погашение без&nbsp;штрафов</li>
+        <li>Минимум документов</li>
+      </ul>
+    </div>
+    <form class="calc" onsubmit="event.preventDefault(); calcMortgage();">
+      <label><span>Стоимость квартиры</span><input type="range" min="3000000" max="25000000" step="100000" value="8000000" id="m-price"><output id="m-price-out">8 000 000 ₽</output></label>
+      <label><span>Первоначальный взнос</span><input type="range" min="0" max="10000000" step="100000" value="1500000" id="m-down"><output id="m-down-out">1 500 000 ₽</output></label>
+      <label><span>Срок, лет</span><input type="range" min="5" max="30" step="1" value="20" id="m-term"><output id="m-term-out">20 лет</output></label>
+      <label><span>Ставка, %</span><input type="range" min="4" max="18" step="0.1" value="6" id="m-rate"><output id="m-rate-out">6%</output></label>
+      <div class="calc__result">
+        <div><small>Ежемесячный платёж</small><strong id="m-monthly">—</strong></div>
+        <div><small>Переплата</small><strong id="m-over">—</strong></div>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit" data-open="callback">Отправить в&nbsp;банки</button>
+    </form>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="container">
+    <h2>Программы ипотеки</h2>
+    <div class="programs__grid">
+      <article class="program">
+        <div class="program__rate">5%</div>
+        <h3>IT-ипотека</h3>
+        <p>Для сотрудников аккредитованных IT-компаний. До&nbsp;18&nbsp;млн&nbsp;₽ (регионы) и&nbsp;до&nbsp;30&nbsp;млн&nbsp;₽ (Москва).</p>
+        <ul class="ticks"><li>Первый взнос от&nbsp;20%</li><li>Срок до&nbsp;30&nbsp;лет</li><li>Справка о&nbsp;зарплате не&nbsp;нужна</li></ul>
+      </article>
+      <article class="program">
+        <div class="program__rate">6%</div>
+        <h3>Семейная ипотека</h3>
+        <p>Для семей с&nbsp;детьми, родившимися с&nbsp;2018&nbsp;года или&nbsp;с&nbsp;ребёнком-инвалидом.</p>
+        <ul class="ticks"><li>До&nbsp;12 млн&nbsp;₽ (Москва)</li><li>Первый взнос от&nbsp;20%</li><li>Можно совмещать с&nbsp;маткапиталом</li></ul>
+      </article>
+      <article class="program">
+        <div class="program__rate">8%</div>
+        <h3>Господдержка</h3>
+        <p>Стандартная льготная программа на&nbsp;новостройки для всех граждан РФ.</p>
+        <ul class="ticks"><li>До&nbsp;12 млн&nbsp;₽ (Москва)</li><li>Первый взнос от&nbsp;20%</li><li>Срок до&nbsp;30&nbsp;лет</li></ul>
+      </article>
+      <article class="program">
+        <div class="program__rate">11,5%</div>
+        <h3>Стандартная ипотека</h3>
+        <p>Классическая ипотека на&nbsp;квартиру от&nbsp;застройщика без&nbsp;ограничений по&nbsp;сумме.</p>
+        <ul class="ticks"><li>Без&nbsp;лимита суммы</li><li>Первый взнос от&nbsp;15%</li><li>Срок до&nbsp;30&nbsp;лет</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="banks">
+  <div class="container">
+    <h2>Банки-партнёры</h2>
+    <p class="section-sub">С&nbsp;нами работают крупнейшие банки России</p>
+    <div class="banks__grid">
+      <div class="bank">Сбер</div>
+      <div class="bank">ВТБ</div>
+      <div class="bank">Альфа-Банк</div>
+      <div class="bank">Газпромбанк</div>
+      <div class="bank">Россельхозбанк</div>
+      <div class="bank">Открытие</div>
+      <div class="bank">Райффайзен</div>
+      <div class="bank">Промсвязьбанк</div>
+      <div class="bank">Уралсиб</div>
+      <div class="bank">Ак&nbsp;Барс</div>
+      <div class="bank">Совкомбанк</div>
+      <div class="bank">Росбанк</div>
+    </div>
+  </div>
+</section>
+
+<section class="extras" id="tradein">
+  <div class="container">
+    <h2>Другие способы покупки</h2>
+    <div class="extras__grid">
+      <article class="extra">
+        <h3>Трейд-ин</h3>
+        <p>Засчитаем стоимость вашей старой квартиры в&nbsp;счёт новой. Оценка бесплатно, сделка&nbsp;— за&nbsp;1–2 недели.</p>
+      </article>
+      <article class="extra" id="installment">
+        <h3>Рассрочка от&nbsp;застройщика</h3>
+        <p>Первый взнос 30%, остаток частями до&nbsp;момента сдачи дома. Без&nbsp;процентов.</p>
+      </article>
+      <article class="extra" id="matkap">
+        <h3>Материнский капитал</h3>
+        <p>Можно использовать как&nbsp;первоначальный взнос или&nbsp;направить на&nbsp;досрочное погашение.</p>
+      </article>
+      <article class="extra">
+        <h3>Субсидированная ставка</h3>
+        <p>Совместная акция с&nbsp;банками: первый год&nbsp;— фиксированная ставка 1,5%. За&nbsp;счёт застройщика.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <h2>Частые вопросы</h2>
+    <div class="faq__list">
+      <details class="faq__item"><summary>Какие документы нужны для подачи заявки?</summary><p>Паспорт, СНИЛС, справка 2-НДФЛ или по&nbsp;форме банка за&nbsp;6&nbsp;месяцев, копия трудовой. Для IT-ипотеки&nbsp;— дополнительно аккредитация работодателя.</p></details>
+      <details class="faq__item"><summary>Можно ли совместить несколько программ?</summary><p>Да. Например, семейную ипотеку + материнский капитал как&nbsp;первоначальный взнос.</p></details>
+      <details class="faq__item"><summary>Сколько времени рассматривается заявка?</summary><p>От&nbsp;15&nbsp;минут (предварительное решение) до&nbsp;1&nbsp;рабочего дня (окончательное одобрение).</p></details>
+      <details class="faq__item"><summary>Что такое эскроу-счёт?</summary><p>Ваши деньги лежат в&nbsp;банке до&nbsp;сдачи дома. Если застройщик не&nbsp;выполнит обязательства&nbsp;— банк вернёт средства.</p></details>
+      <details class="faq__item"><summary>Можно ли погашать ипотеку досрочно?</summary><p>Да, без&nbsp;штрафов и&nbsp;ограничений в&nbsp;любой момент.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta__inner">
+    <div class="cta__text">
+      <h2>Получить подборку квартир</h2>
+      <p>Оставьте контакты — менеджер подберёт 3–5&nbsp;вариантов под&nbsp;ваш бюджет и&nbsp;пришлёт в&nbsp;мессенджер в&nbsp;течение часа.</p>
+      <ul class="contacts">
+        <li><b>Телефон:</b> <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+        <li><b>Email:</b> <a href="mailto:info@klekovkin-stroy.example">info@klekovkin-stroy.example</a></li>
+        <li><b>Офис:</b> г. Москва, Пресненская наб., 12 (тестовый адрес)</li>
+      </ul>
+    </div>
+    <form class="form" onsubmit="event.preventDefault(); submitForm(this);">
+      <h3>Записаться на просмотр</h3>
+      <label><span>Ваше имя</span><input type="text" name="name" required></label>
+      <label><span>Телефон</span><input type="tel" name="phone" required placeholder="+7 ___ ___ __ __"></label>
+      <label class="check"><input type="checkbox" required> Согласен с&nbsp;обработкой персональных данных</label>
+      <button class="btn btn--primary btn--lg" type="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <a href="index.html" class="logo logo--footer">
+        <span class="logo__mark">K<span class="logo__dot">•</span>S</span>
+        <span class="logo__text"><strong>Клековкин<span class="accent">-Строй</span></strong><small>застройщик · новостройки</small></span>
+      </a>
+      <p class="muted">Продажа квартир в&nbsp;новостройках от&nbsp;застройщика. Работаем по&nbsp;214-ФЗ, эскроу-счета.</p>
+    </div>
+    <div class="footer__col">
+      <h5>Разделы</h5>
+      <a href="projects.html">Жилые комплексы</a>
+      <a href="mortgage.html">Ипотека</a>
+      <a href="about.html">О&nbsp;компании</a>
+      <a href="news.html">Новости</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+    <div class="footer__col">
+      <h5>Клиентам</h5>
+      <a href="mortgage.html#programs">Программы ипотеки</a>
+      <a href="mortgage.html#tradein">Трейд-ин</a>
+      <a href="mortgage.html#installment">Рассрочка</a>
+      <a href="mortgage.html#matkap">Материнский капитал</a>
+      <a href="about.html#docs">Документы</a>
+    </div>
+    <div class="footer__col">
+      <h5>Контакты</h5>
+      <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+      <a href="mailto:info@klekovkin-stroy.example">info@klekovkin-stroy.example</a>
+      <p class="muted small">г. Москва, Пресненская наб., 12<br>пн–пт 9:00–20:00</p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <small>© 2026 Клековкин-Строй. Все права защищены. Сайт носит информационный характер и&nbsp;не&nbsp;является публичной офертой.</small>
+    <small><a href="privacy.html">Политика конфиденциальности</a></small>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__body" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h3>Заказать звонок</h3>
+    <p>Менеджер свяжется с&nbsp;вами в&nbsp;течение 15&nbsp;минут.</p>
+    <form class="form" onsubmit="event.preventDefault(); submitForm(this);">
+      <label><span>Имя</span><input type="text" name="name" required></label>
+      <label><span>Телефон</span><input type="tel" name="phone" required></label>
+      <label class="check"><input type="checkbox" required> Согласен с&nbsp;обработкой персональных данных</label>
+      <button class="btn btn--primary btn--lg" type="submit">Жду звонка</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
