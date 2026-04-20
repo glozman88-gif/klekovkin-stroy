@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клековкин-Строй — Квартиры в новостройках от застройщика</title>
+<meta name="description" content="Клековкин-Строй — продажа квартир в новостройках. Современные жилые комплексы, прозрачные сделки, ипотека от банков-партнёров.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo" aria-label="Клековкин-Строй">
+      <span class="logo__mark">K<span class="logo__dot">•</span>S</span>
+      <span class="logo__text">
+        <strong>Клековкин<span class="accent">-Строй</span></strong>
+        <small>застройщик · новостройки</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a href="#projects">Жилые комплексы</a>
+      <a href="#catalog">Подобрать квартиру</a>
+      <a href="#mortgage">Ипотека</a>
+      <a href="#about">О компании</a>
+      <a href="#news">Новости</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header__cta">
+      <a href="tel:+74951234567" class="phone">+7 (495) 123-45-67</a>
+      <button class="btn btn--primary" data-open="callback">Перезвоните мне</button>
+    </div>
+
+    <button class="burger" aria-label="Меню" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80')"></div>
+  <div class="hero__overlay"></div>
+  <div class="container hero__content">
+    <div class="hero__text">
+      <span class="badge">Новые квартиры · сдача 2026–2028</span>
+      <h1>Квартиры в&nbsp;новостройках <span class="accent">от&nbsp;застройщика</span></h1>
+      <p>Более 1200 квартир в 6 жилых комплексах. Рассрочка, ипотека от&nbsp;5,5%, господдержка и&nbsp;трейд-ин.</p>
+      <div class="hero__actions">
+        <a href="#catalog" class="btn btn--primary btn--lg">Подобрать квартиру</a>
+        <a href="#projects" class="btn btn--ghost btn--lg">Все ЖК</a>
+      </div>
+      <ul class="hero__stats">
+        <li><strong>12&nbsp;лет</strong><span>на рынке</span></li>
+        <li><strong>6&nbsp;ЖК</strong><span>в&nbsp;строительстве</span></li>
+        <li><strong>8400+</strong><span>семей переехало</span></li>
+        <li><strong>ДДУ 214-ФЗ</strong><span>эскроу-счета</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK SEARCH ============ -->
+<section class="search" id="catalog">
+  <div class="container">
+    <h2>Подберите квартиру</h2>
+    <p class="section-sub">Фильтруйте по количеству комнат, бюджету и&nbsp;сроку сдачи</p>
+
+    <form class="filter" onsubmit="event.preventDefault(); applyFilter();">
+      <label>
+        <span>Комнат</span>
+        <select id="f-rooms">
+          <option value="">Любое</option>
+          <option>Студия</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </label>
+      <label>
+        <span>Цена, ₽</span>
+        <select id="f-price">
+          <option value="">Любая</option>
+          <option value="6">до 6 млн</option>
+          <option value="10">до 10 млн</option>
+          <option value="15">до 15 млн</option>
+          <option value="100">от 15 млн</option>
+        </select>
+      </label>
+      <label>
+        <span>Срок сдачи</span>
+        <select id="f-term">
+          <option value="">Любой</option>
+          <option>2026</option>
+          <option>2027</option>
+          <option>2028</option>
+        </select>
+      </label>
+      <label>
+        <span>ЖК</span>
+        <select id="f-project">
+          <option value="">Все</option>
+          <option>Парк Северный</option>
+          <option>Речной Квартал</option>
+          <option>Солнечный Берег</option>
+          <option>Green Park</option>
+          <option>Яблоневый Сад</option>
+          <option>Высота Центр</option>
+        </select>
+      </label>
+      <button class="btn btn--primary" type="submit">Показать <span id="count">12</span></button>
+    </form>
+
+    <div class="cards" id="apartments"></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <h2>Наши жилые комплексы</h2>
+      <a href="#" class="section-head__link">Все проекты →</a>
+    </div>
+
+    <div class="projects__grid">
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Комфорт+ · 2027</span>
+          <h3>ЖК «Парк Северный»</h3>
+          <p>Монолит, благоустроенный двор, подземный паркинг. 3 очереди.</p>
+          <div class="project__meta">
+            <span>от 5,9 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Бизнес · 2026</span>
+          <h3>ЖК «Речной Квартал»</h3>
+          <p>Набережная, видовые этажи, премиальные материалы отделки.</p>
+          <div class="project__meta">
+            <span>от 12,4 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Комфорт · 2028</span>
+          <h3>ЖК «Солнечный Берег»</h3>
+          <p>Квартал с собственным парком, школой и детским садом.</p>
+          <div class="project__meta">
+            <span>от 6,4 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Комфорт · 2026</span>
+          <h3>ЖК «Green Park»</h3>
+          <p>Европейский двор без машин, панорамные окна, smart-дом.</p>
+          <div class="project__meta">
+            <span>от 7,2 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Эконом · 2027</span>
+          <h3>ЖК «Яблоневый Сад»</h3>
+          <p>Спокойный район, развитая инфраструктура, отделка «под ключ».</p>
+          <div class="project__meta">
+            <span>от 4,8 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media" style="background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="project__body">
+          <span class="tag">Бизнес · 2028</span>
+          <h3>ЖК «Высота Центр»</h3>
+          <p>Высотный квартал в центре, рестораны и коворкинг на стилобате.</p>
+          <div class="project__meta">
+            <span>от 14,9 млн ₽</span>
+            <a href="#" class="link">Подробнее</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVANTAGES ============ -->
+<section class="advantages" id="about">
+  <div class="container">
+    <h2>Почему выбирают Клековкин-Строй</h2>
+    <div class="adv-grid">
+      <div class="adv"><div class="adv__num">01</div><h4>Работаем по&nbsp;214-ФЗ</h4><p>Все сделки — через эскроу-счета в&nbsp;банках-партнёрах.</p></div>
+      <div class="adv"><div class="adv__num">02</div><h4>Сдаём в&nbsp;срок</h4><p>97% объектов сдано без задержек за&nbsp;последние 5&nbsp;лет.</p></div>
+      <div class="adv"><div class="adv__num">03</div><h4>Ипотека от&nbsp;5,5%</h4><p>20&nbsp;банков-партнёров, IT-ипотека, семейная и&nbsp;господдержка.</p></div>
+      <div class="adv"><div class="adv__num">04</div><h4>Трейд-ин вашей квартиры</h4><p>Засчитаем старое жильё в&nbsp;счёт нового без&nbsp;посредников.</p></div>
+      <div class="adv"><div class="adv__num">05</div><h4>Своё&nbsp;СМР</h4><p>Контролируем качество на&nbsp;каждом этапе стройки.</p></div>
+      <div class="adv"><div class="adv__num">06</div><h4>Сервис после&nbsp;ключей</h4><p>Собственная УК, гарантия на&nbsp;квартиру&nbsp;5&nbsp;лет.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MORTGAGE ============ -->
+<section class="mortgage" id="mortgage">
+  <div class="container mortgage__inner">
+    <div class="mortgage__text">
+      <h2>Ипотечный калькулятор</h2>
+      <p>Рассчитайте ежемесячный платёж за&nbsp;30&nbsp;секунд. Решение банка — за&nbsp;1&nbsp;день.</p>
+      <ul class="ticks">
+        <li>Семейная ипотека — 6%</li>
+        <li>IT-ипотека — 5%</li>
+        <li>Господдержка — 8%</li>
+        <li>Без первоначального взноса</li>
+      </ul>
+    </div>
+
+    <form class="calc" onsubmit="event.preventDefault(); calcMortgage();">
+      <label><span>Стоимость квартиры</span><input type="range" min="3000000" max="25000000" step="100000" value="8000000" id="m-price"><output id="m-price-out">8 000 000 ₽</output></label>
+      <label><span>Первоначальный взнос</span><input type="range" min="0" max="10000000" step="100000" value="1500000" id="m-down"><output id="m-down-out">1 500 000 ₽</output></label>
+      <label><span>Срок, лет</span><input type="range" min="5" max="30" step="1" value="20" id="m-term"><output id="m-term-out">20 лет</output></label>
+      <label><span>Ставка, %</span><input type="range" min="4" max="18" step="0.1" value="6" id="m-rate"><output id="m-rate-out">6%</output></label>
+      <div class="calc__result">
+        <div><small>Ежемесячный платёж</small><strong id="m-monthly">—</strong></div>
+        <div><small>Переплата</small><strong id="m-over">—</strong></div>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit" data-open="callback">Отправить заявку в&nbsp;банк</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ MAP PLACEHOLDER ============ -->
+<section class="map">
+  <div class="container">
+    <h2>Объекты на&nbsp;карте</h2>
+    <div class="map__box">
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=37.3%2C55.55%2C37.9%2C55.9&layer=mapnik"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Карта ЖК"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="news" id="news">
+  <div class="container">
+    <div class="section-head">
+      <h2>Новости</h2>
+      <a href="#" class="section-head__link">Все новости →</a>
+    </div>
+    <div class="news__grid">
+      <article class="news-card">
+        <div class="news-card__img" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="news-card__body">
+          <time>12 апреля 2026</time>
+          <h4>Начались продажи в&nbsp;3-й очереди ЖК «Парк Северный»</h4>
+          <p>В продаже 280 квартир — от&nbsp;студий до&nbsp;4-комнатных евроформата.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-card__img" style="background-image:url('https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="news-card__body">
+          <time>3 апреля 2026</time>
+          <h4>Снижение ставки по&nbsp;семейной ипотеке до&nbsp;5,7%</h4>
+          <p>Новое предложение банка-партнёра действует до&nbsp;31&nbsp;мая.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-card__img" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="news-card__body">
+          <time>28 марта 2026</time>
+          <h4>Сдан дом&nbsp;№2 в&nbsp;ЖК «Green Park»</h4>
+          <p>Жильцы получают ключи, благоустройство двора завершено.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CALLBACK ============ -->
+<section class="cta" id="contacts">
+  <div class="container cta__inner">
+    <div class="cta__text">
+      <h2>Остались вопросы?</h2>
+      <p>Оставьте контакты — менеджер перезвонит в&nbsp;течение&nbsp;15&nbsp;минут и&nbsp;подберёт квартиру под ваши задачи.</p>
+      <ul class="contacts">
+        <li><b>Телефон:</b> <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+        <li><b>Email:</b> <a href="mailto:info@klekovkin-stroy.example">info@klekovkin-stroy.example</a></li>
+        <li><b>Офис:</b> г. Москва, Пресненская наб., 12 (тестовый адрес)</li>
+        <li><b>Режим:</b> пн–пт 9:00–20:00, сб–вс 10:00–18:00</li>
+      </ul>
+    </div>
+
+    <form class="form" onsubmit="event.preventDefault(); submitForm(this);">
+      <h3>Записаться на&nbsp;просмотр</h3>
+      <label><span>Ваше имя</span><input type="text" name="name" required></label>
+      <label><span>Телефон</span><input type="tel" name="phone" required placeholder="+7 ___ ___ __ __"></label>
+      <label><span>ЖК (необязательно)</span>
+        <select name="project">
+          <option value="">Любой</option>
+          <option>Парк Северный</option>
+          <option>Речной Квартал</option>
+          <option>Солнечный Берег</option>
+          <option>Green Park</option>
+          <option>Яблоневый Сад</option>
+          <option>Высота Центр</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" required> Согласен с&nbsp;обработкой персональных данных</label>
+      <button class="btn btn--primary btn--lg" type="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <a href="#" class="logo logo--footer">
+        <span class="logo__mark">K<span class="logo__dot">•</span>S</span>
+        <span class="logo__text"><strong>Клековкин<span class="accent">-Строй</span></strong><small>застройщик · новостройки</small></span>
+      </a>
+      <p class="muted">Продажа квартир в&nbsp;новостройках от&nbsp;застройщика. Работаем по&nbsp;214-ФЗ, эскроу-счета.</p>
+    </div>
+
+    <div class="footer__col">
+      <h5>Разделы</h5>
+      <a href="#projects">Жилые комплексы</a>
+      <a href="#catalog">Подобрать квартиру</a>
+      <a href="#mortgage">Ипотека</a>
+      <a href="#about">О компании</a>
+      <a href="#news">Новости</a>
+    </div>
+
+    <div class="footer__col">
+      <h5>Клиентам</h5>
+      <a href="#">Способы оплаты</a>
+      <a href="#">Трейд-ин</a>
+      <a href="#">Рассрочка</a>
+      <a href="#">Материнский капитал</a>
+      <a href="#">Документы</a>
+    </div>
+
+    <div class="footer__col">
+      <h5>Контакты</h5>
+      <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+      <a href="mailto:info@klekovkin-stroy.example">info@klekovkin-stroy.example</a>
+      <p class="muted small">г. Москва, Пресненская наб., 12<br>пн–пт 9:00–20:00</p>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <small>© 2026 Клековкин-Строй. Все права защищены. Сайт носит информационный характер и&nbsp;не&nbsp;является публичной офертой.</small>
+    <small><a href="#">Политика конфиденциальности</a></small>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__body" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h3>Заказать звонок</h3>
+    <p>Менеджер свяжется с&nbsp;вами в&nbsp;течение 15&nbsp;минут.</p>
+    <form class="form" onsubmit="event.preventDefault(); submitForm(this);">
+      <label><span>Имя</span><input type="text" name="name" required></label>
+      <label><span>Телефон</span><input type="tel" name="phone" required></label>
+      <label class="check"><input type="checkbox" required> Согласен с&nbsp;обработкой персональных данных</label>
+      <button class="btn btn--primary btn--lg" type="submit">Жду звонка</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
